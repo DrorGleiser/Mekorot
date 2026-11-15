@@ -175,7 +175,7 @@ def pick_range(segs, start, end, is_commentary, to_end=False):
 
 # רש"י ותוספות בנויים בספריא לפי שורות בגמרא. הפניה לדף שלם מחזירה רק את השורה הראשונה,
 # לכן עוברים שורה אחרי שורה עד שנגמרות ההערות.
-LINE_LEVEL = re.compile(r"^(Rashi|Tosafot) on .+ \d+[ab]$")
+LINE_LEVEL = re.compile(r"^(Rashi|Rashbam|Tosafot) on .+ \d+[ab]$")
 _daf_cache = {}
 
 

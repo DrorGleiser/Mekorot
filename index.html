@@ -176,7 +176,7 @@ h2 + .src { border-top: 0; }
 
 /* ------------------------------------------------------------------ ספריא -- */
 const API = 'https://www.sefaria.org/api';
-const LINE_LEVEL = /^(Rashi|Tosafot) on .+ \d+[ab]$/;
+const LINE_LEVEL = /^(Rashi|Rashbam|Tosafot) on .+ \d+[ab]$/;
 const dafCache = new Map();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

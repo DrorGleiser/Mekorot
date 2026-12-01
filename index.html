@@ -408,7 +408,7 @@ function finish(res) {
   } else if (res.ok && src.sefaria_ref) {
     res.link = refUrl(src.sefaria_ref);
     res.linkText = 'פתח בספריא (ההפניה לא אומתה)';
-  } else if (!res.ok) {
+  } else { // לא נמצא, או נלקח מהדף ואין הפניה בספריא: קישור לחיפוש
     res.link = searchUrl(`${src.work_he} ${src.location_he}`.trim());
     res.linkText = 'חיפוש בספריא';
   }

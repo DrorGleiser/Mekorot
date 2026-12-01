@@ -462,7 +462,7 @@ def process(n, src, doc_lines):
     elif res["ok"] and src.get("sefaria_ref"):
         res["link"] = ref_url(src["sefaria_ref"])
         res["link_text"] = "פתח בספריא (ההפניה לא אומתה)"
-    elif not res["ok"]:
+    else:  # לא נמצא, או נלקח מהדף ואין הפניה בספריא: קישור לחיפוש
         res["link"] = search_url(f"{src['work_he']} {src['location_he']}".strip())
         res["link_text"] = "חיפוש בספריא"
     return res

@@ -380,7 +380,19 @@ function textFromDoc(docLines, heading) {
     const n = norm(t);
     if (bold && (n === h || (h.length >= 6 && (n.includes(h) || h.includes(n)) && n.length >= 6))) { start = i; break; }
   }
-  if (start === null) return null;
+  if (start === null) {
+    // כותרת שאינה מודגשת: פסקה שמתחילה בכותרת ואחריה נקודתיים והטקסט
+    for (let i = 0; i < docLines.length; i++) {
+      const [t, bold] = docLines[i];
+      if (!bold && h.length >= 10 && norm(t).startsWith(h)) {
+        const rest = (t.startsWith(heading) ? t.slice(heading.length).replace(/^[ :.\-]+/, '') : t).trim();
+        const out = rest ? [rest] : [];
+        for (const [t2, b2] of docLines.slice(i + 1)) { if (b2) break; out.push(t2); }
+        return out.length ? out : null;
+      }
+    }
+    return null;
+  }
   const body = [];
   for (const [t, bold] of docLines.slice(start + 1)) {
     if (bold) break;

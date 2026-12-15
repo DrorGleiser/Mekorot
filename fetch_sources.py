@@ -262,6 +262,16 @@ def text_from_doc(doc_lines, heading):
             start = i
             break
     if start is None:
+        # כותרת שאינה מודגשת: פסקה שמתחילה בכותרת ואחריה נקודתיים והטקסט
+        for i, (t, bold) in enumerate(doc_lines):
+            if not bold and len(h) >= 10 and norm(t).startswith(h):
+                rest = t[len(heading):].lstrip(" :.-").strip() if t.startswith(heading) else t
+                body = [rest] if rest else []
+                for t2, b2 in doc_lines[i + 1:]:
+                    if b2:
+                        break
+                    body.append(t2)
+                return body or None
         return None
     body = []
     for t, bold in doc_lines[start + 1:]:
